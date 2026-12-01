@@ -24,6 +24,8 @@ class ClassService:
         if not student or not target: raise ValueError('Hoc sinh hoac lop khong ton tai.')
         active=PhanLop.query.filter_by(ma_hs=student_id,ma_nam_hoc=target.ma_nam_hoc,den_ngay=None).first()
         if active and active.ma_lop==target_id: raise ValueError('Hoc sinh da thuoc lop nay.')
+        if active and active.lop.ma_khoi != target.ma_khoi: raise ValueError('UC05 chi ho tro chuyen lop trong cung khoi va nam hoc.')
+        if target.nam_hoc.ngay_ket_thuc < on_date: raise ValueError('Khong the chuyen lop trong nam hoc da ket thuc.')
         if target.si_so >= cls.max_size(): raise ValueError('Lop da dat si so toi da theo BR-03.')
         if active: active.den_ngay=on_date
         db.session.add(PhanLop(ma_hs=student_id,ma_lop=target_id,ma_nam_hoc=target.ma_nam_hoc,tu_ngay=on_date)); student.trang_thai='DANG_HOC'
