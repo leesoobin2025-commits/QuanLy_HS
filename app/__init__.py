@@ -17,6 +17,8 @@ def create_app(test_config=None):
  login_manager.init_app(app)
  csrf.init_app(app)
  register_blueprints(app);register_error_handlers(app)
+ from app.seed_person1 import register_seed_command
+ register_seed_command(app)
  return app
 
 def register_error_handlers(app):
