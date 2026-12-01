@@ -57,3 +57,16 @@ python -m unittest discover -s tests -v
 7. Giao diện – tái sử dụng và kết nối template có sẵn.
 8. Reports và Excel.
 9. Tích hợp, kiểm thử UC04/UC06/UC08/UC10 và đóng gói cuối cùng.
+
+## Database MySQL và phần Người 1
+
+Cấu hình mặc định vẫn dùng SQLite để chạy nhanh. Để dùng MySQL 8:
+
+1. Chạy script `database/create_database.sql` trong MySQL Workbench.
+2. Sao chép `.env.example` thành `.env`, đặt `DATABASE_URL=mysql+pymysql://USER:PASSWORD@127.0.0.1:3306/quan_ly_hoc_sinh?charset=utf8mb4`.
+3. Cài thư viện bằng `python -m pip install -r requirements.txt`.
+4. Sinh migration: `flask --app run.py db migrate -m "initial schema"`.
+5. Áp dụng migration: `flask --app run.py db upgrade`.
+6. Tạo khối 10–12 và quy định mặc định: `flask --app run.py seed-person1`.
+
+Không commit file `.env` hoặc mật khẩu database. Chi tiết phạm vi Người 1 nằm trong `docs/person_1_implementation.md`.
