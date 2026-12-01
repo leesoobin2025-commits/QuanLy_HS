@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>{{ student.ho_ten }}</h1><p>Mã HS: {{ student.ma_hs }} | Trạng thái: {{ student.trang_thai }}</p><p>Ngày sinh: {{ student.ngay_sinh }} | Địa chỉ: {{ student.dia_chi }}</p><p>Lớp hiện tại: {{ student.lop_hien_tai.ten_lop if student.lop_hien_tai else 'Chưa phân lớp' }}</p>{% endblock %}
