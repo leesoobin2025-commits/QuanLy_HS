@@ -70,3 +70,14 @@ Cấu hình mặc định vẫn dùng SQLite để chạy nhanh. Để dùng MyS
 6. Tạo khối 10–12 và quy định mặc định: `flask --app run.py seed-person1`.
 
 Không commit file `.env` hoặc mật khẩu database. Chi tiết phạm vi Người 1 nằm trong `docs/person_1_implementation.md`.
+
+## Đăng nhập và quản lý tài khoản
+
+Ứng dụng yêu cầu đăng nhập trước khi truy cập các chức năng nghiệp vụ. Không mở đăng ký công khai để tránh người lạ tự tạo tài khoản quản trị/giáo viên.
+
+1. Sau khi tạo database và chạy migration (`flask --app run.py db upgrade`), tạo quản trị viên đầu tiên bằng `flask --app run.py create-admin`.
+2. Chạy ứng dụng `python run.py`, mở `http://127.0.0.1:5000/login` và đăng nhập bằng tài khoản vừa tạo.
+3. Quản trị viên vào mục **Tài khoản** → **Tạo tài khoản giáo viên** để cấp tài khoản cho giáo viên.
+4. Người dùng có thể đổi mật khẩu tại menu tài khoản góc phải.
+
+Mật khẩu được lưu dưới dạng hash Werkzeug, không lưu mật khẩu gốc. Form POST được bảo vệ CSRF. Vai trò hỗ trợ: `ADMIN`, `GIAO_VIEN`.
