@@ -1,9 +1,10 @@
 """Flask application factory."""
 from pathlib import Path
-from flask import Flask
+from flask import Flask, redirect, request, url_for
 from app.config import Config
 from app.controllers import register_blueprints
 from app.extensions import csrf,db,login_manager,migrate
+from flask_login import current_user
 
 def create_app(test_config=None):
  app=Flask(__name__,instance_relative_config=True,template_folder='templates',static_folder='static')
@@ -19,6 +20,13 @@ def create_app(test_config=None):
  register_blueprints(app);register_error_handlers(app)
  from app.seed_person1 import register_seed_command
  register_seed_command(app)
+ @app.before_request
+ def protect_application():
+  endpoint=request.endpoint or ''
+  if endpoint in ('auth.login','static','main.health_check') or endpoint.startswith('static'):
+   return None
+  if not current_user.is_authenticated:
+   return redirect(url_for('auth.login',next=request.full_path))
  return app
 
 def register_error_handlers(app):
