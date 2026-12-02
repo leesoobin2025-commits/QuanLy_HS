@@ -1,4 +1,4 @@
-"""Tap trung dang ky cac Blueprint cua he thong."""
+"""Tập trung đăng ký các Blueprint của hệ thống."""
 
 from app.controllers.academics_controller import academics_bp
 from app.controllers.allocation_controller import allocation_bp
@@ -16,7 +16,7 @@ from app.controllers.users_controller import users_bp
 
 
 def register_blueprints(app):
-    """Dang ky cac nhom URL vao application instance."""
+    """Đăng ký toàn bộ Blueprint tại một điểm duy nhất."""
     blueprints = (
         main_bp,
         auth_bp,
