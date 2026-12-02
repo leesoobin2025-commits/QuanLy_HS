@@ -20,6 +20,8 @@ def create_app(test_config=None):
  register_blueprints(app);register_error_handlers(app)
  from app.seed_person1 import register_seed_command
  register_seed_command(app)
+ from app.seed_auth import register_auth_commands
+ register_auth_commands(app)
  @app.before_request
  def protect_application():
   endpoint=request.endpoint or ''
